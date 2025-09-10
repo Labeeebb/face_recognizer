@@ -1,0 +1,51 @@
+{
+  "annotations": [
+    {
+      "name": "Attendance Count",
+      "type": "graph",
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "sum(increase(attendance_events_total[1h]))",
+          "legendFormat": "Attendance Count",
+          "refId": "A"
+        }
+      ],
+      "xaxis": {
+        "mode": "time"
+      },
+      "yaxis": {
+        "format": "short",
+        "label": "Count"
+      }
+    },
+    {
+      "name": "Attendance by User",
+      "type": "table",
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "attendance_events_total",
+          "legendFormat": "{{user}}",
+          "refId": "B"
+        }
+      ],
+      "columns": [
+        {
+          "text": "User",
+          "value": "user"
+        },
+        {
+          "text": "Attendance Count",
+          "value": "attendance_events_total"
+        }
+      ]
+    }
+  ],
+  "title": "Attendance Analytics",
+  "time": {
+    "from": "now-1d",
+    "to": "now"
+  },
+  "refresh": "5s"
+}

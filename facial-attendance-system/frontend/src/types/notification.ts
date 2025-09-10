@@ -1,0 +1,13 @@
+export interface Notification {
+    id: string;
+    userId: string;
+    message: string;
+    type: 'info' | 'warning' | 'error';
+    createdAt: Date;
+    read: boolean;
+}
+
+export type NotificationResponse = {
+    notifications: Notification[];
+    total: number;
+};

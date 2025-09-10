@@ -1,0 +1,46 @@
+name: Security Scan
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  security:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+
+      - name: Set up Python
+        uses: actions/setup-python@v2
+        with:
+          python-version: '3.8'
+
+      - name: Install dependencies
+        run: |
+          pip install bandit safety
+
+      - name: Run Bandit
+        run: |
+          bandit -r backend/app
+
+      - name: Run Safety
+        run: |
+          safety check --full-report
+
+      - name: Upload Bandit report
+        uses: actions/upload-artifact@v2
+        with:
+          name: bandit-report
+          path: bandit_report.json
+
+      - name: Upload Safety report
+        uses: actions/upload-artifact@v2
+        with:
+          name: safety-report
+          path: safety_report.json

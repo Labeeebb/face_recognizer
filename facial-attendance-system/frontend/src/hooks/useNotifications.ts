@@ -1,0 +1,27 @@
+import { useEffect, useState } from 'react';
+import { getNotifications } from '../lib/notifications';
+
+const useNotifications = () => {
+    const [notifications, setNotifications] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+
+    useEffect(() => {
+        const fetchNotifications = async () => {
+            try {
+                const data = await getNotifications();
+                setNotifications(data);
+            } catch (err) {
+                setError(err);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchNotifications();
+    }, []);
+
+    return { notifications, loading, error };
+};
+
+export default useNotifications;

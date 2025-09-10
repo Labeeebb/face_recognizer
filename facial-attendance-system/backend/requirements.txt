@@ -1,0 +1,16 @@
+# Python dependencies
+fastapi
+uvicorn
+pydantic
+sqlalchemy
+alembic
+python-multipart
+passlib[bcrypt]
+python-jose[cryptography]
+opencv-python
+geopy
+requests
+pytest
+httpx
+celery
+redis
